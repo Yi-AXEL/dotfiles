@@ -21,6 +21,22 @@
 - `D:\Code\dotfiles`：本文件、两个 PowerShell profile、Windows Terminal 设置的源。
 - `D:\Code\_backups`：归档目录（drift 副本、旧配置），不是活动配置。
 
+## `D:\Code` 布局
+
+按"还会不会继续做"分桶，用"开不开 DSH 工作区"区分项目与杂物：
+
+| 目录 | 放什么 | 开工作区 |
+| --- | --- | --- |
+| `skills` / `dotfiles` / `_backups` | 技能、配置、备份归档 | 改的时候临时开 |
+| `projects\` | 在做的项目，一个项目一个子目录 | **是** |
+| `vendor\` | 第三方程序（SillyTavern 等），只运行不改造 | 否 |
+| `archive\` | 不做了但想留着（按年份月份分） | 否 |
+| `scratch\` | 一次性脚本、诊断产物；DSH 默认工作区 | 默认 |
+
+- 判断只问一句：**明天还要继续做吗？** 要 → `projects`；不要但想留 → `archive`；一次性 → `scratch`。
+- `scratch` 允许脏，每月清空一次；`archive` 攒满整批删。
+- 工作区按绝对路径记在 `~/.dsh/storages/workspace.json`；移动了目录就要重建工作区，并删掉 `~/.dsh/sessions/<转义路径>` 与对应的 `rewind-snapshots`，否则留下孤儿。
+
 ## 工具链事实
 
 - Shell：`pwsh` 7.x 在 PATH 上（MSIX 应用执行别名），新脚本优先按 7.x 写。
