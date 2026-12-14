@@ -1,6 +1,6 @@
 # 全局工作说明（对所有 DSH 会话生效）
 
-> 最后核对：2026-12-12
+> 最后核对：2026-12-14
 
 - 本文件的真身在 `D:\Code\dotfiles\dsh\AGENTS.md`。
 - `%USERPROFILE%\.dsh\AGENTS.md` 是指向它的符号链接；改完必须在本仓库提交。
@@ -35,7 +35,12 @@
 
 - 判断只问一句：**明天还要继续做吗？** 要 → `projects`；不要但想留 → `archive`；一次性 → `scratch`。
 - `scratch` 允许脏，每月清空一次；`archive` 攒满整批删。
-- 工作区按绝对路径记在 `~/.dsh/storages/workspace.json`；移动了目录就要重建工作区，并删掉 `~/.dsh/sessions/<转义路径>` 与对应的 `rewind-snapshots`，否则留下孤儿。
+- **搬工作区目录 = 改数据，不是搬家。** 路径不只在 `~/.dsh/storages/workspace.json`，还写死在每个会话日志 `session.v4.jsonl.zstd` 的**头帧 `cwd`** 里；持久层用头帧 `cwd` 推导期望路径再与实际比对，不一致即判 `corrupt session log`。一条坏日志就让整个侧栏清空、"新建工作区"报 `workspaceController unavailable`，且**重启不自愈**。
+  - 动手前退出 DSH，整目录备份 `~/.dsh/sessions` 与 `workspace.json`。只备份 `workspace.json` 等于没有回滚点。
+  - 改名必须同步改头帧 `cwd`，且只重写帧 1，后续事件帧原字节保留。**不要删 `sessions/<转义路径>` 或 `rewind-snapshots` 当作"清理孤儿"——那是真数据。**
+  - 改完**重启 DSH 看侧栏**才算验完；"文件到位"不等于"系统认"。
+  - 没有正规入口：`workspaceController.rename` 只改标题，改路径只能手工做。
+  - 照做用技能 `dsh-session-storage` 的脚本（`session-audit.mjs` / `session-relocate.mjs` / `session-repair.mjs`，均默认预演）。
 
 ## 工具链事实
 
